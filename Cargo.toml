@@ -48,7 +48,7 @@ sqlx = {
 strum = { version = "0.28.0", features = ["derive"] }
 symphonia = { version = "0.6.0", features = ["all"] }
 thiserror = "2"
-tokio = { version = "1.52.3" }
+tokio = { version = "1.52.3", features = ["rt", "rt-multi-thread", "time"] }
 tracing = { version = "0.1.44", features = ["max_level_trace", "release_max_level_info"] }
 tracing-appender = "0.2.5"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
