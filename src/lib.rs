@@ -5,6 +5,7 @@ pub mod database;
 pub mod error;
 pub mod event;
 pub mod file;
+pub mod instance;
 pub mod library;
 pub mod log;
 pub mod outcome;

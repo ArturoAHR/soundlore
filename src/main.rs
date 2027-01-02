@@ -11,6 +11,7 @@ use rfd::{MessageDialog, MessageLevel};
 use soundlore_lib::{
     app::App,
     database::initialize_database,
+    instance::{SingleInstanceLock, SingleInstanceLockError},
     log::initialize_logging,
     playback::{controller::PlaybackController, engine::AudioEngine},
     ui::theme::Theme,
@@ -24,6 +25,21 @@ fn main() -> iced::Result {
     let _worker_guard = initialize_logging();
 
     info!(version = env!("CARGO_PKG_VERSION"), "Starting application.");
+
+    let _single_instance_lock: SingleInstanceLock = match SingleInstanceLock::build() {
+        Ok(single_instance_lock) => single_instance_lock,
+        Err(SingleInstanceLockError::ExistingInstanceDetected) => {
+            info!("Detected an existing instance of the application");
+
+            // Issue commands to the existing instance through here.
+
+            exit(0);
+        }
+        Err(error) => {
+            error!("Failed to create a single instance lock: {error}");
+            exit(1);
+        }
+    };
 
     let runtime = tokio::runtime::Runtime::new().expect("Failed to create tokio runtime");
 
